@@ -5,13 +5,14 @@ class ProductsContainer extends StatelessWidget {
   final String title;
   final String colorText;
   final String amountText;
-
+  final bool isFavorite;
   const ProductsContainer({
     super.key,
     required this.image,
     required this.title,
     required this.colorText,
     required this.amountText,
+    required this.isFavorite,
   });
 
   @override
@@ -21,7 +22,7 @@ class ProductsContainer extends StatelessWidget {
       padding: EdgeInsets.all(3),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        border: Border.all(color: Colors.grey),
+        border: Border.all(color: const Color.fromARGB(255, 214, 214, 214)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +39,13 @@ class ProductsContainer extends StatelessWidget {
                   onPressed: () {
                     print('this is icon like');
                   },
-                  icon: Icon(Icons.favorite, size: 24, color: Colors.red),
+                  icon: Icon(
+                    isFavorite
+                        ? Icons.favorite
+                        : Icons.favorite_border_outlined,
+                    size: 24,
+                    color: isFavorite ? Colors.red : Colors.white,
+                  ),
                 ),
               ),
             ],

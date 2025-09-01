@@ -1,3 +1,4 @@
+import 'package:firebase_auth_project/presentation/category/widget/container_image.dart';
 import 'package:firebase_auth_project/presentation/home/widget/product_image_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -20,126 +21,21 @@ class FeatureWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg1, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Shirts Collection',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(
+                    image: PRImages.bg1,
+                    text: 'Shirts Collection',
                   ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg2, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Top Brands',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg3, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Mackup Products',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
+                  ContainerImage(image: PRImages.bg2, text: 'Top Brands'),
+                  ContainerImage(image: PRImages.bg3, text: 'Top Brands'),
                 ],
               ),
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg4, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Shirts Collection',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg5, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Top Brands',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.bg6, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Mackup Products',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
+                  ContainerImage(image: PRImages.bg4, text: 'Top Brands'),
+                  ContainerImage(image: PRImages.bg5, text: 'Top Brands'),
+                  ContainerImage(image: PRImages.bg6, text: 'Top Brands'),
                 ],
               ),
             ],
@@ -154,62 +50,14 @@ class FeatureWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.pattu, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Pattu Collection',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(
+                    image: PRImages.pattu,
+                    text: 'Pattu Collection',
                   ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.half, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Half Brands',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.panaras, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Panaras Sarees',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(image: PRImages.half, text: 'Half Brands'),
+                  ContainerImage(
+                    image: PRImages.panaras,
+                    text: 'Panaras Sarees',
                   ),
                 ],
               ),
@@ -217,62 +65,17 @@ class FeatureWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.designer, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Designer Sarees',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(
+                    image: PRImages.designer,
+                    text: 'Designer Sarees',
                   ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.poonam, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Poonam Collection',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(
+                    image: PRImages.poonam,
+                    text: 'Poonam Collection',
                   ),
-                  Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 240, 226, 248),
-                          // border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Image.asset(PRImages.wedding, fit: BoxFit.fill),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        'Wedding Sarees',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
+                  ContainerImage(
+                    image: PRImages.wedding,
+                    text: 'Wedding Sarees',
                   ),
                 ],
               ),

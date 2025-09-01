@@ -49,6 +49,7 @@ class WishlistPage extends StatelessWidget {
                             title: p.title,
                             colorText: p.colorText,
                             amountText: p.amountText,
+                            isFavorite: true,
                           ),
                       ],
                     );
