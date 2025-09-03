@@ -53,7 +53,7 @@ class UserPage extends StatelessWidget {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
 
-            border: Border.all(color: Colors.black),
+            // border: Border.all(color: Colors.black),
           ),
 
           child: Column(

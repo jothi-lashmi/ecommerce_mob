@@ -11,22 +11,22 @@ class AppWidget extends StatefulWidget {
 }
 
 class _AppWidgetState extends State<AppWidget> {
-  // late final AppRouter router;
+  late final AppRouter router;
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   router = getIt<AppRouter>();
+  @override
+  void initState() {
+    super.initState();
+    router = getIt<AppRouter>();
 
-  //   // This ensures it's only triggered on first startup or hot restart
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     router.replace(const SplashRoute());
-  //   });
-  // }
+    // This ensures it's only triggered on first startup or hot restart
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      router.replace(const SplashRoute());
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final router = getIt<AppRouter>();
+    // final router = getIt<AppRouter>();
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: ThemeData.light().copyWith(

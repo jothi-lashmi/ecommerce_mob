@@ -177,7 +177,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 // borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.black),
+                // border: Border.all(color: Colors.black),
                 // boxShadow: [
                 //   BoxShadow(
                 //     color: Colors.black.withOpacity(0.1),
