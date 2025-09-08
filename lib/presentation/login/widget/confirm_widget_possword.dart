@@ -44,15 +44,15 @@ class ConfirmWidgetPossword extends StatelessWidget {
                   style: TextStyle(color: Colors.grey[700], fontSize: 14),
                 ),
                 SizedBox(height: 20),
-                BuildTextField(
-                  label: 'New Password',
-                  icon: Icons.remove_red_eye,
-                ),
+                // BuildTextField(
+                //   label: 'New Password',
+                //   icon: Icons.remove_red_eye,
+                // ),
                 SizedBox(height: 20),
-                BuildTextField(
-                  label: 'Confirm Password',
-                  icon: Icons.remove_red_eye,
-                ),
+                // BuildTextField(
+                //   label: 'Confirm Password',
+                //   icon: Icons.remove_red_eye,
+                // ),
                 SizedBox(height: 20),
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.7,

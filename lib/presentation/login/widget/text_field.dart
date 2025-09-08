@@ -3,15 +3,27 @@ import 'package:flutter/material.dart';
 class BuildTextField extends StatelessWidget {
   final String label;
   final IconData icon;
-  const BuildTextField({super.key, required this.label, required this.icon});
+  final TextEditingController controller;
+  const BuildTextField({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.7,
       child: TextField(
+        controller: controller,
         cursorWidth: 1.5,
         cursorHeight: 20,
+        style: TextStyle(
+          fontSize: 12,
+          color: Colors.black,
+          fontWeight: FontWeight.w400,
+        ),
         decoration: InputDecoration(
           labelText: label,
           prefixIcon: Icon(icon, color: Colors.grey),

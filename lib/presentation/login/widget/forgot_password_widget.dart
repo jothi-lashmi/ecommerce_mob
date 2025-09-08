@@ -48,7 +48,7 @@ class ForgotPasswordWidget extends StatelessWidget {
                   style: TextStyle(color: Colors.grey[700], fontSize: 14),
                 ),
                 SizedBox(height: 20),
-                BuildTextField(label: 'Email', icon: Icons.email),
+                // BuildTextField(label: 'Email', icon: Icons.email),
                 SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,

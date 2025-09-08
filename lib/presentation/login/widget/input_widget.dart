@@ -4,16 +4,50 @@ import 'package:firebase_auth_project/presentation/login/widget/forgot_password_
 import 'package:firebase_auth_project/presentation/login/widget/text_field.dart';
 import 'package:flutter/material.dart';
 
-class InputScreen extends StatelessWidget {
+class InputScreen extends StatefulWidget {
   final bool isSignIn;
   const InputScreen({super.key, required this.isSignIn});
+
+  @override
+  State<InputScreen> createState() => _InputScreenState();
+}
+
+class _InputScreenState extends State<InputScreen> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  void onSubmit() {
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    final password = passwordController.text.trim();
+    if (widget.isSignIn) {
+      debugPrint(
+        'these are the following input feilds for signin :${email}.${password}',
+      );
+    } else {
+      debugPrint(
+        'these are the following input feilds : ${name} ,${email}.${password}',
+      );
+    }
+    getIt<AppRouter>().replace(const HomeRoute());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Center(
           child: Text(
-            isSignIn ? 'SignIn' : "SignUP",
+            widget.isSignIn ? 'SignIn' : "SignUP",
             style: TextStyle(
               fontSize: 24,
               color: Theme.of(context).colorScheme.primary,
@@ -22,11 +56,24 @@ class InputScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        if (!isSignIn) BuildTextField(label: 'Name', icon: Icons.person),
+        if (!widget.isSignIn)
+          BuildTextField(
+            label: 'Name',
+            icon: Icons.person,
+            controller: nameController,
+          ),
         const SizedBox(height: 20),
-        BuildTextField(label: 'Email', icon: Icons.mail),
+        BuildTextField(
+          label: 'Email',
+          icon: Icons.mail,
+          controller: emailController,
+        ),
         const SizedBox(height: 20),
-        BuildTextField(label: 'Password', icon: Icons.remove_red_eye),
+        BuildTextField(
+          label: 'Password',
+          icon: Icons.remove_red_eye,
+          controller: passwordController,
+        ),
         TextButton(
           onPressed: () {
             showModalBottomSheet(
@@ -34,19 +81,17 @@ class InputScreen extends StatelessWidget {
               builder: (context) => ForgotPasswordWidget(),
             );
           },
-          child: Text(isSignIn ? 'forgot password?' : ''),
+          child: Text(widget.isSignIn ? 'forgot password?' : ''),
         ),
         SizedBox(
           width: 300,
           child: ElevatedButton(
-            onPressed: () {
-              getIt<AppRouter>().replace(const HomeRoute());
-            },
+            onPressed: onSubmit,
             style: ElevatedButton.styleFrom(
               foregroundColor: Colors.white,
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
-            child: Text(isSignIn ? 'SignIn' : "SignUP"),
+            child: Text(widget.isSignIn ? 'SignIn' : "SignUP"),
           ),
         ),
       ],
