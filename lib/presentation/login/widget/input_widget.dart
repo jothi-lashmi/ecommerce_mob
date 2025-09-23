@@ -1,7 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_auth_project/injection.dart';
 import 'package:firebase_auth_project/presentation/core/router/app_router.dart';
 import 'package:firebase_auth_project/presentation/login/widget/forgot_password_widget.dart';
 import 'package:firebase_auth_project/presentation/login/widget/text_field.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 class InputScreen extends StatefulWidget {
@@ -16,7 +18,7 @@ class _InputScreenState extends State<InputScreen> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-
+  final FirebaseAuth auth = FirebaseAuth.instance;
   @override
   void dispose() {
     nameController.dispose();
@@ -25,18 +27,41 @@ class _InputScreenState extends State<InputScreen> {
     super.dispose();
   }
 
-  void onSubmit() {
+  void onSubmit() async {
     final name = nameController.text.trim();
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
     if (widget.isSignIn) {
       debugPrint(
-        'these are the following input feilds for signin :${email}.${password}',
+        'these are the following input feilds for signin :$email.$password',
       );
+      try {
+        await auth.signInWithEmailAndPassword(email: email, password: password);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Login Successful')));
+      } catch (e) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+      }
     } else {
       debugPrint(
-        'these are the following input feilds : ${name} ,${email}.${password}',
+        'these are the following input feilds : $name ,$email.$password',
       );
+      try {
+        await auth.createUserWithEmailAndPassword(
+          email: email,
+          password: password,
+        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Account Created')));
+      } catch (e) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error: $e')));
+      }
     }
     getIt<AppRouter>().replace(const HomeRoute());
   }
